@@ -43,7 +43,7 @@
   text-transform: uppercase;
   line-height: 1.4;
   white-space: nowrap;
-  color: var(--text-muted);
+  color: var(--text-on-accent);
   background: var(--interactive-accent);
 }
 
@@ -114,106 +114,9 @@
   height: 1.2em;
 }
 
-.dnc-popover {
-  z-index: var(--layer-menu, 1000);
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 10px;
-  box-shadow: var(--shadow-s);
-  padding: 10px;
-  width: 260px;
-  max-width: calc(100vw - 16px);
-  user-select: none;
-}
-.dnc-pop-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-.dnc-pop-center {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-}
-.dnc-pop-title {
-  font-weight: 600;
-  cursor: pointer;
-}
-.dnc-pop-today {
-  all: unset;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 2px 4px;
-  border-radius: 6px;
-  color: var(--text-muted);
-}
-.dnc-pop-today:hover {
-  background: var(--background-modifier-hover);
-  color: var(--text-normal);
-}
-.dnc-pop-today .svg-icon {
-  width: 1em;
-  height: 1em;
-}
-.dnc-pop-nav {
-  all: unset;
-  cursor: pointer;
-  padding: 2px 8px;
-  border-radius: 6px;
-  color: var(--text-muted);
-}
-.dnc-pop-nav:hover {
-  background: var(--background-modifier-hover);
-  color: var(--text-normal);
-}
-.dnc-pop-weekdays,
-.dnc-pop-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-}
-.dnc-pop-weekday {
-  text-align: center;
-  font-size: 0.75em;
-  color: var(--text-muted);
-  padding: 2px 0;
-}
-.dnc-pop-day {
-  position: relative;
-  text-align: center;
-  padding: 6px 0;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.9em;
-}
-.dnc-pop-day:hover {
-  background: var(--background-modifier-hover);
-}
-.dnc-pop-day.is-outside {
-  color: var(--text-faint);
-}
-.dnc-pop-day.is-today {
-  font-weight: 700;
-  color: var(--text-accent);
-}
-.dnc-pop-day.is-selected {
-  background: var(--interactive-accent);
-  color: var(--text-on-accent);
-}
-.dnc-pop-day.has-note::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--text-accent);
-}
-.dnc-pop-day.is-selected.has-note::after {
-  background: var(--text-on-accent);
+/* Obsidian's own button fill outranks "all: unset". */
+button.dnc-arrow:not(:hover),
+button.dnc-today-btn:not(:hover) {
+  background: none;
+  box-shadow: none;
 }
