@@ -1,7 +1,7 @@
 import { MarkdownView, WorkspaceLeaf, moment, setIcon } from "obsidian";
 import type { Moment } from "moment";
 import { dateForFile, openOrCreate } from "./dailyNotes";
-import { CalendarPopover } from "./calendar";
+import { openCalendar } from "./calendar";
 import type DailyNoteCalendarPlugin from "./main";
 
 /** Class name of the injected container that replaces the native title. */
@@ -13,8 +13,8 @@ const HIDE_CLASS = "dnc-hide-native-title";
 export class TitleDecorator {
   /** The owning plugin instance. */
   private plugin: DailyNoteCalendarPlugin;
-  /** The currently open calendar popover, if any. */
-  private popover: CalendarPopover | null = null;
+  /** Closes the last opened calendar. Does nothing if it is already closed. */
+  private closeCalendar: () => void = () => {};
   /** Observers, one per decorated leaf, that re-decorate when the title is rebuilt. */
   private observers = new Map<WorkspaceLeaf, MutationObserver>();
 
@@ -134,15 +134,8 @@ export class TitleDecorator {
 
   /** Opens a calendar popover anchored to an element for selecting a day. */
   private openCalendar(leaf: WorkspaceLeaf, anchor: HTMLElement, date: Moment): void {
-    this.popover?.close();
-    this.popover = new CalendarPopover(
-      this.plugin.app,
-      this.plugin.settings,
-      leaf,
-      anchor,
-      date
-    );
-    this.popover.open();
+    this.closeCalendar();
+    this.closeCalendar = openCalendar(this.plugin.settings, leaf, anchor, date);
   }
 
   /** Watches a leaf's title parent and re-decorates when Obsidian rebuilds the title. */
@@ -165,8 +158,7 @@ export class TitleDecorator {
 
   /** Closes any popover and strips all decoration from every markdown leaf. */
   destroy(): void {
-    this.popover?.close();
-    this.popover = null;
+    this.closeCalendar();
     this.observers.forEach((obs) => obs.disconnect());
     this.observers.clear();
     this.plugin.app.workspace.getLeavesOfType("markdown").forEach((leaf) => {

@@ -2,6 +2,7 @@ import esbuild from "esbuild";
 import process from "process";
 import { builtinModules } from "node:module";
 import { copyFileSync, mkdirSync } from "node:fs";
+import { uiKit } from "obsidian-ui-kit/build";
 
 /** Header prepended to the generated bundle. */
 const banner = `/*
@@ -15,25 +16,32 @@ const prod = process.argv[2] === "production";
 /** Directory the bundle and static assets are written to. */
 const OUT_DIR = "dist";
 
-/** esbuild plugin that copies the manifest and styles into the output directory after each build. */
+/** esbuild plugin that copies the manifest into the output directory after each build. */
 const copyStatics = {
   name: "copy-statics",
   setup(build) {
     build.onEnd(() => {
-      mkdirSync(OUT_DIR, { recursive: true });
-      for (const file of ["manifest.json", "styles.css"]) {
-        copyFileSync(file, `${OUT_DIR}/${file}`);
-      }
+      copyFileSync("manifest.json", `${OUT_DIR}/manifest.json`);
     });
   },
 };
+
+mkdirSync(OUT_DIR, { recursive: true });
 
 /** The esbuild build context bundling the plugin entry point. */
 const context = await esbuild.context({
   banner: { js: banner },
   entryPoints: ["src/main.ts"],
   bundle: true,
-  plugins: [copyStatics],
+  plugins: [
+    copyStatics,
+    uiKit({
+      prefix: "dnc",
+      styles: "src/styles.css",
+      outStyles: `${OUT_DIR}/styles.css`,
+      parts: ["Icon", "Popover and calendar"],
+    }),
+  ],
   external: [
     "obsidian",
     "electron",
